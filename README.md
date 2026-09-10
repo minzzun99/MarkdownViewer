@@ -1,34 +1,42 @@
-# Markdown Viewer
+# Markpad
 
-A simple, clean Markdown viewer and editor for macOS.
+A simple, clean Markdown **editor and viewer** for macOS.
 
 ## Features
 
-- **Viewer mode** — beautifully rendered Markdown
-- **Editor mode** — split view with live preview
+- **Viewer** — cleanly rendered Markdown (headings, code blocks, tables, blockquotes, …)
+- **Editor** — split view with live preview
+- **Synced scrolling** — the preview follows the editor as you scroll
 - **Dark mode** toggle
-- Supports headings, code blocks, tables, blockquotes, and more
+- **Works offline** — the Markdown renderer is bundled, no network needed
+- Opens a blank document on launch — start typing right away (`⌘N` for another, `⌘O` to open a file)
 
 ## Download
 
-Go to the [Releases](../../releases) page and download the latest `MarkdownViewer.zip`.
+Grab the latest `Markpad.zip` from the [Releases](../../releases) page.
 
-After downloading:
-1. Unzip the file
-2. Move `MarkdownViewer.app` to your `/Applications` folder
-3. Right-click the app → **Open** (required on first launch due to macOS Gatekeeper)
+1. Unzip it
+2. Move `Markpad.app` to `/Applications`
+3. First launch: the app isn't code-signed, so macOS blocks it. Clear the quarantine flag once:
+
+   ```bash
+   xattr -cr /Applications/Markpad.app
+   ```
+
+   Then open it normally.
 
 ## Build from source
 
 Requires Xcode 15+ and macOS 13+.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/MarkdownViewer.git
-cd MarkdownViewer
-xcodebuild -project MarkdownViewer.xcodeproj -scheme MarkdownViewer -configuration Release build
+git clone https://github.com/minzzun99/Markpad.git
+cd Markpad
+scripts/build.sh Release   # builds, sets the icon, produces Markpad.zip
 ```
+
+Or open `Markpad.xcodeproj` in Xcode and run (`⌘R`).
 
 ## Requirements
 
 - macOS 13 Ventura or later
-- Internet connection (for Markdown rendering library)

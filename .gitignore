@@ -2,10 +2,10 @@
 *.xcodeproj/xcuserdata/
 *.xcodeproj/project.xcworkspace/xcuserdata/
 DerivedData/
-*.ipa
-*.dSYM.zip
-*.dSYM
 build/
-icongen/
-AppIcon.iconset/
-make_icon.swift
+*.dSYM
+*.dSYM.zip
+
+# Release artifacts (attach to GitHub Releases instead of committing)
+Markpad.zip
+MarkdownViewer.zip
